@@ -11249,7 +11249,7 @@ a {
 ========================================= */
 
 .svc-redesign-card.card1 {
-  --card-bg: url("/assets/img/industries/industrial-fabrication.jpg");
+  --card-bg: url("./assets/img/industries/industrial-fabrication.jpg");
 }
 
 .svc-redesign-card.card2 {
