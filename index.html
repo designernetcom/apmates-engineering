@@ -111,7 +111,7 @@
               </li>
 
               <li class="nav-item">
-                <a class="nav-link" href="about.html">About Us</a>
+                <a class="nav-link" href="about.html">About </a>
               </li>
 
               <li class="nav-item">
@@ -154,9 +154,18 @@
                 <a class="nav-link" href="gallery.html">Gallery</a>
               </li>
 
+              <li class="nav-item">
+                <a class="nav-link" href="contact.html">Contact </a>
+              </li>
+
               <li class="nav-item ms-lg-3 quote-item">
-                <a class="btn btn-brand" href="contact.html">
-                  <span>Contact Us</span>
+                <a
+                  class="btn btn-brand"
+                  href="#brochureModal"
+                  data-bs-toggle="modal"
+                  data-bs-target="#brochureModal"
+                >
+                  <span>Download Brochure</span>
                   <i class="bi bi-arrow-up-right"></i>
                 </a>
               </li>
@@ -166,18 +175,211 @@
       </nav>
     </header>
 
+    <!-- Download Brochure Modal -->
+    <!-- =====================================
+     DOWNLOAD BROCHURE MODAL
+====================================== -->
+
+    <div
+      class="modal fade brochure-modal"
+      id="brochureModal"
+      tabindex="-1"
+      aria-labelledby="brochureModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+          <!-- Close Button -->
+          <button
+            type="button"
+            class="btn-close brochure-close"
+            data-bs-dismiss="modal"
+            aria-label="Close"
+          ></button>
+
+          <div class="modal-body">
+            <!-- Heading -->
+            <div class="brochure-heading">
+              <div class="brochure-icon">
+                <i class="bi bi-file-earmark-arrow-down"></i>
+              </div>
+
+              <h3 id="brochureModalLabel">Download Catalogue</h3>
+
+              <p>
+                Select your preferred catalogue and fill in your details to
+                download.
+              </p>
+            </div>
+
+            <!-- Catalogue Form -->
+            <form id="brochureForm" action="/brochure.php" method="POST">
+              <!-- Select Catalogue -->
+              <div class="brochure-form-group">
+                <label for="brochureCatalogue">
+                  Select Catalogue <span>*</span>
+                </label>
+
+                <select
+                  class="form-select"
+                  id="brochureCatalogue"
+                  name="catalogue"
+                  required
+                >
+                  <option value="" selected disabled>Select Catalogue</option>
+
+                  <option value="descaling">Descaling Machine Catalogue</option>
+
+                  <option value="industrial">
+                    Industrial Equipment Catalogue
+                  </option>
+                </select>
+              </div>
+
+              <!-- Full Name -->
+              <div class="brochure-form-group">
+                <label for="brochureName"> Full Name <span>*</span> </label>
+
+                <input
+                  type="text"
+                  class="form-control"
+                  id="brochureName"
+                  name="full_name"
+                  placeholder="Enter your full name"
+                  autocomplete="name"
+                  maxlength="100"
+                  required
+                />
+              </div>
+
+              <div class="row g-3">
+                <!-- Mobile Number -->
+                <div class="col-md-6">
+                  <div class="brochure-form-group">
+                    <label for="brochurePhone">
+                      Mobile Number <span>*</span>
+                    </label>
+
+                    <input
+                      type="tel"
+                      class="form-control"
+                      id="brochurePhone"
+                      name="phone"
+                      placeholder="Mobile number"
+                      autocomplete="tel"
+                      inputmode="numeric"
+                      pattern="[0-9]{10}"
+                      maxlength="10"
+                      title="Enter a valid 10-digit mobile number"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <!-- Email Address -->
+                <div class="col-md-6">
+                  <div class="brochure-form-group">
+                    <label for="brochureEmail">
+                      Email Address <span>*</span>
+                    </label>
+
+                    <input
+                      type="email"
+                      class="form-control"
+                      id="brochureEmail"
+                      name="email"
+                      placeholder="Email address"
+                      autocomplete="email"
+                      maxlength="150"
+                      required
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Message -->
+              <div class="brochure-form-group">
+                <label for="brochureMessage"> Message </label>
+
+                <textarea
+                  class="form-control"
+                  id="brochureMessage"
+                  name="message"
+                  rows="3"
+                  maxlength="2000"
+                  placeholder="Enter your requirements"
+                ></textarea>
+              </div>
+
+              <!-- Honeypot Spam Protection -->
+              <div class="brochure-honeypot" aria-hidden="true">
+                <input
+                  type="text"
+                  name="website"
+                  tabindex="-1"
+                  autocomplete="off"
+                />
+              </div>
+
+              <!-- Success / Error Response -->
+              <div
+                id="brochureResponse"
+                class="brochure-response"
+                role="status"
+                aria-live="polite"
+                hidden
+              ></div>
+
+              <!-- Submit Button -->
+              <button
+                type="submit"
+                class="brochure-submit-btn"
+                id="brochureSubmitBtn"
+              >
+                <i class="bi bi-download"></i>
+                <span>Submit &amp; Download Catalogue</span>
+              </button>
+
+              <!-- Privacy Information -->
+              <p class="brochure-privacy">
+                <i class="bi bi-shield-check"></i>
+                Your information will be used to respond to your enquiry.
+              </p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <main id="main">
       <!-- ===== HERO ===== -->
 
-      <div id="carouselExample" class="carousel slide">
+      <div
+        id="carouselExample"
+        class="carousel slide"
+        data-bs-ride="carousel"
+        data-bs-interval="3000"
+        data-bs-wrap="true"
+        data-bs-pause="hover"
+      >
         <div class="carousel-inner">
           <div class="carousel-item active">
-            <img src="assets/img/banner1.png" class="d-block w-100" alt="..." />
+            <img
+              src="assets/img/banner1.png"
+              class="d-block w-100"
+              alt="Banner 1"
+            />
           </div>
+
           <div class="carousel-item">
-            <img src="assets/img/banner2.png" class="d-block w-100" alt="..." />
+            <img
+              src="assets/img/banner2.png"
+              class="d-block w-100"
+              alt="Banner 2"
+            />
           </div>
         </div>
+
         <button
           class="carousel-control-prev"
           type="button"
@@ -187,6 +389,7 @@
           <span class="carousel-control-prev-icon" aria-hidden="true"></span>
           <span class="visually-hidden">Previous</span>
         </button>
+
         <button
           class="carousel-control-next"
           type="button"
@@ -205,11 +408,13 @@
           <!-- Section heading -->
           <div class="industry-header">
             <div class="industry-heading-block">
-              <div class="industry-topline">Our industry expertise</div>
+              <div class="industry-topline">
+                Engineered for Industrial Performance
+              </div>
 
               <h2 class="industry-heading" id="industry-heading">
-                Engineering across
-                <span>industries.</span>
+                Our Descaling
+                <span>Solutions</span>
               </h2>
             </div>
 
@@ -217,7 +422,7 @@
             <div class="industry-controls">
               <div class="industry-count">
                 <strong id="industry-current">01</strong>
-                <span> / 08</span>
+                <span> / 07</span>
               </div>
 
               <button
@@ -247,22 +452,22 @@
               <article class="industry-card">
                 <div class="industry-image">
                   <img
-                    src="assets/img/industries/food-processing.avif"
+                    src="assets/img/products/descaling/50-liter-model.jpg"
                     alt="Industrial food processing equipment"
                     loading="lazy"
                   />
                   <span class="industry-number">01</span>
-                  <div class="industry-image-label">
+                  <!-- <div class="industry-image-label">
                     <span>Process industry</span>
                     <i class="bi bi-arrow-up-right"></i>
-                  </div>
+                  </div> -->
                 </div>
                 <div class="industry-card-content">
-                  <h3>Food Processing</h3>
-                  <p>
+                  <h3>50 Liter Model</h3>
+                  <!-- <p>
                     Process solutions designed to support efficient food
                     production.
-                  </p>
+                  </p> -->
                 </div>
               </article>
 
@@ -270,21 +475,21 @@
               <article class="industry-card">
                 <div class="industry-image">
                   <img
-                    src="assets/img/industries/pharma.jpg"
-                    alt="Pharmaceutical laboratory and equipment"
+                    src="assets/img/products/descaling/50-liter-twink-tank.PNG"
+                    alt="50-liter-twink-tank"
                     loading="lazy"
                   />
                   <span class="industry-number">02</span>
-                  <div class="industry-image-label">
+                  <!-- <div class="industry-image-label">
                     <span>Precision systems</span>
                     <i class="bi bi-arrow-up-right"></i>
-                  </div>
+                  </div> -->
                 </div>
                 <div class="industry-card-content">
-                  <h3>Pharmaceuticals</h3>
-                  <p>
+                  <h3>50 Liter Twink Tank</h3>
+                  <!-- <p>
                     Engineering support for demanding pharmaceutical processes.
-                  </p>
+                  </p> -->
                 </div>
               </article>
 
@@ -292,22 +497,22 @@
               <article class="industry-card">
                 <div class="industry-image">
                   <img
-                    src="assets/img/industries/chemical.avif"
-                    alt="Chemical processing plant and pipework"
+                    src="assets/img/products/descaling/50-80-100-liter-model.jpg"
+                    alt="50-80-100-liter-descaling-machine"
                     loading="lazy"
                   />
                   <span class="industry-number">03</span>
-                  <div class="industry-image-label">
+                  <!-- <div class="industry-image-label">
                     <span>Process engineering</span>
                     <i class="bi bi-arrow-up-right"></i>
-                  </div>
+                  </div> -->
                 </div>
                 <div class="industry-card-content">
-                  <h3>Chemical Industry</h3>
-                  <p>
+                  <h3>50/80/100 Liter Descaling Machine</h3>
+                  <!-- <p>
                     Process-focused solutions for chemical manufacturing
                     facilities.
-                  </p>
+                  </p> -->
                 </div>
               </article>
 
@@ -315,22 +520,22 @@
               <article class="industry-card">
                 <div class="industry-image">
                   <img
-                    src="assets/img/industries/plastic-industry.avif"
-                    alt="Plastic manufacturing machinery"
+                    src="assets/img/products/descaling/100-liter-twink-tank.jpg"
+                    alt="100 Liter Twink Tank"
                     loading="lazy"
                   />
                   <span class="industry-number">04</span>
-                  <div class="industry-image-label">
+                  <!-- <div class="industry-image-label">
                     <span>Manufacturing</span>
                     <i class="bi bi-arrow-up-right"></i>
-                  </div>
+                  </div> -->
                 </div>
                 <div class="industry-card-content">
-                  <h3>Plastic Industry</h3>
-                  <p>
+                  <h3>100 Liter Twink Tank</h3>
+                  <!-- <p>
                     Supporting industrial processes in plastic production
                     facilities.
-                  </p>
+                  </p> -->
                 </div>
               </article>
 
@@ -338,22 +543,22 @@
               <article class="industry-card">
                 <div class="industry-image">
                   <img
-                    src="assets/img/industries/surface-finishing.avif"
-                    alt="Industrial metal fabrication and finishing"
+                    src="assets/img/products/descaling/300-liter-chiller.jpg"
+                    alt="300 Liter Chiller"
                     loading="lazy"
                   />
                   <span class="industry-number">05</span>
-                  <div class="industry-image-label">
+                  <!-- <div class="industry-image-label">
                     <span>Surface finishing</span>
                     <i class="bi bi-arrow-up-right"></i>
-                  </div>
+                  </div> -->
                 </div>
                 <div class="industry-card-content">
-                  <h3>Powder Coating</h3>
-                  <p>
+                  <h3>300 Liter Chiller</h3>
+                  <!-- <p>
                     Process support for coating and industrial finishing
                     operations.
-                  </p>
+                  </p> -->
                 </div>
               </article>
 
@@ -361,22 +566,22 @@
               <article class="industry-card">
                 <div class="industry-image">
                   <img
-                    src="assets/img/industries/automobiles.avif"
-                    alt="Automotive workshop and mechanical systems"
+                    src="assets/img/products/descaling/advance-descaling-machine.jpg"
+                    alt="Advance Descaling Machine"
                     loading="lazy"
                   />
                   <span class="industry-number">06</span>
-                  <div class="industry-image-label">
+                  <!-- <div class="industry-image-label">
                     <span>Automotive systems</span>
                     <i class="bi bi-arrow-up-right"></i>
-                  </div>
+                  </div> -->
                 </div>
                 <div class="industry-card-content">
-                  <h3>Automobiles</h3>
-                  <p>
+                  <h3>Advance Descaling Machine</h3>
+                  <!-- <p>
                     Engineering solutions for automotive production
                     environments.
-                  </p>
+                  </p> -->
                 </div>
               </article>
 
@@ -384,46 +589,22 @@
               <article class="industry-card">
                 <div class="industry-image">
                   <img
-                    src="assets/img/industries/heat-exchangers.avif
-                    "
-                    alt="Industrial engineering and mechanical equipment"
+                    src="assets/img/products/descaling/twin-tank-descaling-machine.jpg"
+                    alt="Twin Tank Descaling Machine"
                     loading="lazy"
                   />
                   <span class="industry-number">07</span>
-                  <div class="industry-image-label">
+                  <!-- <div class="industry-image-label">
                     <span>Thermal systems</span>
                     <i class="bi bi-arrow-up-right"></i>
-                  </div>
+                  </div> -->
                 </div>
                 <div class="industry-card-content">
-                  <h3>Heat Exchangers &amp; Boilers</h3>
-                  <p>
+                  <h3>Twin Tank Descaling Machine</h3>
+                  <!-- <p>
                     Process equipment applications for industrial thermal
                     systems.
-                  </p>
-                </div>
-              </article>
-
-              <!-- 08 Water Treatment -->
-              <article class="industry-card">
-                <div class="industry-image">
-                  <img
-                    src="assets/img/industries/water-treatment.avif"
-                    alt="Water treatment and industrial infrastructure"
-                    loading="lazy"
-                  />
-                  <span class="industry-number">08</span>
-                  <div class="industry-image-label">
-                    <span>Water management</span>
-                    <i class="bi bi-arrow-up-right"></i>
-                  </div>
-                </div>
-                <div class="industry-card-content">
-                  <h3>Water Treatment</h3>
-                  <p>
-                    Engineering support for water and wastewater treatment
-                    processes.
-                  </p>
+                  </p> -->
                 </div>
               </article>
             </div>
@@ -436,7 +617,7 @@
               role="progressbar"
               aria-label="Industry slider progress"
               aria-valuemin="1"
-              aria-valuemax="8"
+              aria-valuemax="7"
               aria-valuenow="1"
               id="industry-progress"
             >
@@ -447,7 +628,10 @@
             </div>
 
             <div class="industry-footer-text">
-              EXPLORE OUR <span>EXPERTISE</span>
+              <a href="descaling-machine.html">
+                EXPLORE OUR <span>DESCALING PRODUCTS</span>
+                <i class="bi bi-arrow-up-right"></i
+              ></a>
             </div>
           </div>
         </div>
@@ -690,7 +874,7 @@
                       <article class="apnp-product">
                         <a href="cip-system.html" class="apnp-product-image">
                           <img
-                            src="assets/img/products/cip-system.jpg"
+                            src="assets/img/products/cip-system.png"
                             alt="Precision engineering components"
                           />
                           <span class="apnp-image-arrow">↗</span>
@@ -815,7 +999,7 @@
                       <article class="apnp-product">
                         <a href="#" class="apnp-product-image">
                           <img
-                            src="assets/img/products/hopper-loader.jpg"
+                            src="assets/img/products/hopper-loader.png"
                             alt="Plastic moulding machinery"
                           />
                           <span class="apnp-image-arrow">↗</span>
@@ -829,7 +1013,7 @@
                       <article class="apnp-product">
                         <a href="#" class="apnp-product-image">
                           <img
-                            src="assets/img/products/temperaturre-controller-unit.jpg"
+                            src="assets/img/products/temperature-controller-unit.png"
                             alt="Plastic extrusion equipment"
                           />
                           <span class="apnp-image-arrow">↗</span>
@@ -843,7 +1027,7 @@
                       <article class="apnp-product">
                         <a href="#" class="apnp-product-image">
                           <img
-                            src="assets/img/products/auxillary.jpg"
+                            src="assets/img/products/auxillary.png"
                             alt="Plastic production equipment"
                           />
                           <span class="apnp-image-arrow">↗</span>
@@ -925,7 +1109,7 @@
           <!-- Services -->
           <div class="row g-4">
             <div class="col-md-6 col-lg-4 reveal">
-              <article class="svc-redesign-card">
+              <article class="svc-redesign-card card1">
                 <div class="svc-redesign-card-top">
                   <div class="svc-redesign-icon">
                     <i class="bi bi-tools"></i>
@@ -951,7 +1135,7 @@
             </div>
 
             <div class="col-md-6 col-lg-4 reveal">
-              <article class="svc-redesign-card">
+              <article class="svc-redesign-card card2">
                 <div class="svc-redesign-card-top">
                   <div class="svc-redesign-icon">
                     <i class="bi bi-cpu"></i>
@@ -977,7 +1161,7 @@
             </div>
 
             <div class="col-md-6 col-lg-4 reveal">
-              <article class="svc-redesign-card">
+              <article class="svc-redesign-card card3">
                 <div class="svc-redesign-card-top">
                   <div class="svc-redesign-icon">
                     <i class="bi bi-gear-wide-connected"></i>
@@ -987,9 +1171,9 @@
 
                 <div class="svc-redesign-card-content">
                   <!-- <span class="svc-redesign-label">PLASTIC INDUSTRY</span> -->
-                  <h3>Plastic Auxiliary Equipment</h3>
+                  <h3>Industrial Processing Equipment</h3>
                   <p>
-                    Manufacturing of plastic auxiliary equipment tailored to
+                    Manufacturing of Industrial Processing Equipment tailored to
                     industrial processing and production requirements.
                   </p>
                 </div>
@@ -1003,7 +1187,7 @@
             </div>
 
             <div class="col-md-6 col-lg-4 reveal">
-              <article class="svc-redesign-card">
+              <article class="svc-redesign-card card4">
                 <div class="svc-redesign-card-top">
                   <div class="svc-redesign-icon">
                     <i class="bi bi-arrow-repeat"></i>
@@ -1029,38 +1213,12 @@
             </div>
 
             <div class="col-md-6 col-lg-4 reveal">
-              <article class="svc-redesign-card">
-                <div class="svc-redesign-card-top">
-                  <div class="svc-redesign-icon">
-                    <i class="bi bi-lightning-charge"></i>
-                  </div>
-                  <span class="svc-redesign-number">05</span>
-                </div>
-
-                <div class="svc-redesign-card-content">
-                  <!-- <span class="svc-redesign-label">SERVICE &amp; SUPPORT</span> -->
-                  <h3>Fast &amp; Quick Service</h3>
-                  <p>
-                    Responsive service and support across our industrial
-                    fabrication, automation and equipment solutions.
-                  </p>
-                </div>
-
-                <!-- <div class="svc-redesign-card-bottom">
-                  <span>Reliable assistance</span>
-                  <i class="bi bi-arrow-up-right"></i>
-                </div>
-                <span class="svc-redesign-card-glow"></span> -->
-              </article>
-            </div>
-
-            <div class="col-md-6 col-lg-4 reveal">
-              <article class="svc-redesign-card">
+              <article class="svc-redesign-card card5">
                 <div class="svc-redesign-card-top">
                   <div class="svc-redesign-icon">
                     <i class="bi bi-lightbulb"></i>
                   </div>
-                  <span class="svc-redesign-number">06</span>
+                  <span class="svc-redesign-number">05</span>
                 </div>
 
                 <div class="svc-redesign-card-content">
@@ -1079,6 +1237,32 @@
                 <span class="svc-redesign-card-glow"></span> -->
               </article>
             </div>
+
+            <div class="col-md-6 col-lg-4 reveal">
+              <article class="svc-redesign-card card6">
+                <div class="svc-redesign-card-top">
+                  <div class="svc-redesign-icon">
+                    <i class="bi bi-lightning-charge"></i>
+                  </div>
+                  <span class="svc-redesign-number">06</span>
+                </div>
+
+                <div class="svc-redesign-card-content">
+                  <!-- <span class="svc-redesign-label">SERVICE &amp; SUPPORT</span> -->
+                  <h3>Fast &amp; Quick Service</h3>
+                  <p>
+                    Responsive service and support across our industrial
+                    fabrication, automation and equipment solutions.
+                  </p>
+                </div>
+
+                <!-- <div class="svc-redesign-card-bottom">
+                  <span>Reliable assistance</span>
+                  <i class="bi bi-arrow-up-right"></i>
+                </div>
+                <span class="svc-redesign-card-glow"></span> -->
+              </article>
+            </div>
           </div>
         </div>
       </section>
@@ -1086,7 +1270,7 @@
       <!-- ===== INDUSTRIES ===== -->
 
       <!-- ================= COUNTER SECTION ================= -->
-      <section class="company-impact" id="company-impact">
+      <!-- <section class="company-impact" id="company-impact">
         <div class="company-impact__orb company-impact__orb--one"></div>
         <div class="company-impact__orb company-impact__orb--two"></div>
         <div class="company-impact__mesh"></div>
@@ -1154,10 +1338,10 @@
             </div>
           </div>
         </div>
-      </section>
+      </section> -->
 
       <!-- ================= OUR APPROACH SECTION ================= -->
-      <section class="company-approach" id="company-approach">
+      <!-- <section class="company-approach" id="company-approach">
         <div
           class="company-approach__decoration company-approach__decoration--one"
         ></div>
@@ -1177,7 +1361,6 @@
           </div>
 
           <div class="row g-4 company-approach__grid">
-            <!-- Card 1 -->
             <div class="col-md-6 col-lg-4">
               <article class="approach-panel approach-panel--blue">
                 <div class="approach-panel__top">
@@ -1209,7 +1392,6 @@
               </article>
             </div>
 
-            <!-- Card 2 -->
             <div class="col-md-6 col-lg-4">
               <article class="approach-panel approach-panel--orange">
                 <div class="approach-panel__top">
@@ -1241,7 +1423,6 @@
               </article>
             </div>
 
-            <!-- Card 3 -->
             <div class="col-md-6 col-lg-4">
               <article class="approach-panel approach-panel--green">
                 <div class="approach-panel__top">
@@ -1274,13 +1455,87 @@
             </div>
           </div>
         </div>
+      </section> -->
+
+      <section class="what-we-do company-impact" id="what-we-do company-impact">
+        <div class="what-we-do__technical-grid" aria-hidden="true"></div>
+        <div class="what-we-do__diagonal-lines" aria-hidden="true"></div>
+        <div
+          class="what-we-do__corner-shape what-we-do__corner-shape--top"
+          aria-hidden="true"
+        ></div>
+        <div
+          class="what-we-do__corner-shape what-we-do__corner-shape--bottom"
+          aria-hidden="true"
+        ></div>
+
+        <div class="container position-relative">
+          <div class="company-impact__heading text-center">
+            <h2>Engineering Excellence in Numbers</h2>
+            <p>
+              Delivering reliable engineering solutions through experience,
+              precision, and a commitment to quality.
+            </p>
+          </div>
+
+          <div class="row g-4 company-impact__stats">
+            <div class="col-6 col-lg-3">
+              <div class="company-impact__stat">
+                <div class="company-impact__icon">
+                  <i class="bi bi-calendar-check"></i>
+                </div>
+                <div class="company-impact__number">
+                  <span class="js-counter" data-target="15">0</span
+                  ><span class="company-impact__suffix">+</span>
+                </div>
+                <h3>Years of Experience</h3>
+              </div>
+            </div>
+
+            <div class="col-6 col-lg-3">
+              <div class="company-impact__stat">
+                <div class="company-impact__icon">
+                  <i class="bi bi-people"></i>
+                </div>
+                <div class="company-impact__number">
+                  <span class="js-counter" data-target="250">0</span
+                  ><span class="company-impact__suffix">+</span>
+                </div>
+                <h3>Happy Clients</h3>
+              </div>
+            </div>
+
+            <div class="col-6 col-lg-3">
+              <div class="company-impact__stat">
+                <div class="company-impact__icon">
+                  <i class="bi bi-gear"></i>
+                </div>
+                <div class="company-impact__number">
+                  <span class="js-counter" data-target="500">0</span
+                  ><span class="company-impact__suffix">+</span>
+                </div>
+                <h3>Projects Delivered</h3>
+              </div>
+            </div>
+
+            <div class="col-6 col-lg-3">
+              <div class="company-impact__stat">
+                <div class="company-impact__icon">
+                  <i class="bi bi-award"></i>
+                </div>
+                <div class="company-impact__number">
+                  <span class="js-counter" data-target="98">0</span
+                  ><span class="company-impact__suffix">%</span>
+                </div>
+                <h3>Client Satisfaction</h3>
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
 
-      <!-- WHAT WE DO SECTION -->
-
       <!-- ================= WHAT WE DO SECTION ================= -->
-      <section class="what-we-do" id="what-we-do">
-        <!-- Technical background graphics -->
+      <!-- <section class="what-we-do" id="what-we-do">
         <div class="what-we-do__technical-grid" aria-hidden="true"></div>
         <div class="what-we-do__diagonal-lines" aria-hidden="true"></div>
         <div
@@ -1294,7 +1549,6 @@
 
         <div class="container position-relative">
           <div class="row align-items-center g-5">
-            <!-- LEFT: FOUR IMAGE COLLAGE -->
             <div class="col-lg-6">
               <div class="what-we-do__visual">
                 <div class="what-we-do__visual-label">
@@ -1366,12 +1620,10 @@
                   </span>
                 </div>
 
-                <!-- Angular decorative accent -->
                 <div class="what-we-do__visual-accent" aria-hidden="true"></div>
               </div>
             </div>
 
-            <!-- RIGHT: CONTENT -->
             <div class="col-lg-6">
               <div class="what-we-do__content">
                 <span class="what-we-do__eyebrow">
@@ -1388,13 +1640,8 @@
                   We provide a wide range of auxiliary equipment and services
                   tailored to meet the diverse needs of the plastic
                   manufacturing industry.
-                  <!-- Our expertise also extends to
-                  industrial automation, electrical spares, and fabrication in
-                  mild and stainless steel, delivering robust solutions that
-                  support your production processes. -->
                 </p>
 
-                <!-- Services -->
                 <div class="what-we-do__services">
                   <div class="what-we-do__service">
                     <span class="what-we-do__service-icon">
@@ -1461,7 +1708,6 @@
                   </div>
                 </div>
 
-                <!-- Industries -->
                 <div class="what-we-do__industries">
                   <span class="what-we-do__industries-label">
                     INDUSTRIES WE SUPPORT
@@ -1487,7 +1733,7 @@
             </div>
           </div>
         </div>
-      </section>
+      </section> -->
 
       <!-- ===== CLIENTS ===== -->
       <section class="section bg-soft py-5" id="clients">
@@ -1527,7 +1773,7 @@
                   src="assets/img/clients/c4.jpg"
                 />
               </div>
-              <div class="client">
+              <!-- <div class="client">
                 <img
                   loading="lazy"
                   alt="Client logo"
@@ -1540,7 +1786,7 @@
                   alt="Client logo"
                   src="assets/img/clients/c6.jpg"
                 />
-              </div>
+              </div> -->
               <div class="client">
                 <img
                   loading="lazy"
@@ -1590,7 +1836,7 @@
                   src="assets/img/clients/c13.jpg"
                 />
               </div>
-              <div class="client">
+              <!-- <div class="client">
                 <img
                   loading="lazy"
                   alt="Client logo"
@@ -1610,7 +1856,7 @@
                   alt="Client logo"
                   src="assets/img/clients/c16.jpg"
                 />
-              </div>
+              </div> -->
               <div class="client">
                 <img
                   loading="lazy"
@@ -1627,14 +1873,14 @@
                   src="assets/img/clients/c18.jpg"
                 />
               </div>
-              <div class="client">
+              <!-- <div class="client">
                 <img
                   loading="lazy"
                   alt=""
                   aria-hidden="true"
                   src="assets/img/clients/c19.jpg"
                 />
-              </div>
+              </div> -->
               <div class="client">
                 <img
                   loading="lazy"
@@ -1691,14 +1937,14 @@
                   src="assets/img/clients/c26.png"
                 />
               </div>
-              <div class="client">
+              <!-- <div class="client">
                 <img
                   loading="lazy"
                   alt=""
                   aria-hidden="true"
                   src="assets/img/clients/c27.png"
                 />
-              </div>
+              </div> -->
               <div class="client">
                 <img
                   loading="lazy"
@@ -1839,7 +2085,7 @@
           </div>
 
           <!-- Quick links -->
-          <div class="col-lg-2 col-md-6 engineering-footer__links">
+          <!-- <div class="col-lg-2 col-md-6 engineering-footer__links">
             <h3 class="engineering-footer__heading">Quick Links</h3>
 
             <ul class="engineering-footer__link-list">
@@ -1852,10 +2098,10 @@
               <li><a href="gallery.html">Gallery</a></li>
               <li><a href="contact.html">Contact Us</a></li>
             </ul>
-          </div>
+          </div> -->
 
           <!-- Contact information -->
-          <div class="col-lg-3 col-md-6 engineering-footer__contact">
+          <div class="col-lg-5 col-md-6 engineering-footer__contact">
             <h3 class="engineering-footer__heading">Get In Touch</h3>
 
             <a
@@ -1876,6 +2122,22 @@
             </a>
 
             <a
+              href="https://maps.google.com/?q=Gat+No.+73+Plot+No.+9+Chikhali+Sonawane+Wasti+Road+Talwade+Pune+411063"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="engineering-footer__contact-item"
+            >
+              <span class="engineering-footer__contact-icon">
+                <i class="bi bi-geo-alt"></i>
+              </span>
+
+              <span>
+                <b>Manufacturing Unit - </b>S.No-142/1/40, Pune Nashik Road,
+                Landge Wasti, Bhosari, Pune 411039
+              </span>
+            </a>
+
+            <a
               href="tel:+918830607856"
               class="engineering-footer__contact-item"
             >
@@ -1883,6 +2145,16 @@
                 <i class="bi bi-telephone"></i>
               </span>
               <span>+91 8830607856</span>
+            </a>
+            <a
+              href="tel:+917620781856"
+              class="engineering-footer__contact-item"
+            >
+              <span class="engineering-footer__contact-icon">
+                <i class="bi bi-telephone"></i>
+              </span>
+
+              <span>+91 7620781856</span>
             </a>
 
             <a
@@ -1996,15 +2268,6 @@
       href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
     />
 
-    <script>
-      document.addEventListener("DOMContentLoaded", function () {
-        const yearElement = document.getElementById("engineering-footer-year");
-
-        if (yearElement) {
-          yearElement.textContent = new Date().getFullYear();
-        }
-      });
-    </script>
     <!-- ==================== END FOOTER ==================== -->
 
     <a class="to-top" href="#top" aria-label="Scroll to top"
@@ -2012,357 +2275,6 @@
     ></a>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script>
-      document.addEventListener("DOMContentLoaded", function () {
-        document
-          .querySelectorAll(".ap-new-products .apnp-category")
-          .forEach(function (category) {
-            const slider = category.querySelector(".apnp-slider");
-            const viewport = category.querySelector(".apnp-slider-window");
-            const track = category.querySelector(".apnp-slider-track");
-            const prev = category.querySelector(".apnp-prev");
-            const next = category.querySelector(".apnp-next");
-            const count = category.querySelector(".apnp-slider-count strong");
-            const progress = category.querySelector(".apnp-progress span");
-
-            if (!slider || !viewport || !track) return;
-
-            const products = Array.from(
-              track.querySelectorAll(".apnp-product"),
-            );
-            let index = 0;
-            let startX = 0;
-
-            function getVisibleCount() {
-              if (window.innerWidth <= 575) return 2;
-              return 3;
-            }
-
-            function getMaxIndex() {
-              return Math.max(0, products.length - getVisibleCount());
-            }
-
-            function updateSlider() {
-              const visibleCount = getVisibleCount();
-              const maxIndex = getMaxIndex();
-              index = Math.max(0, Math.min(index, maxIndex));
-
-              const currentProduct = products[index];
-              if (currentProduct) {
-                track.style.transform =
-                  "translateX(-" + currentProduct.offsetLeft + "px)";
-              }
-
-              count.textContent = String(index + 1).padStart(2, "0");
-
-              const percentage = ((index + 1) / (maxIndex + 1)) * 100;
-              progress.style.width = percentage + "%";
-
-              prev.disabled = index === 0;
-              next.disabled = index === maxIndex;
-
-              prev.style.opacity = prev.disabled ? ".45" : "1";
-              next.style.opacity = next.disabled ? ".45" : "1";
-            }
-
-            prev.addEventListener("click", function () {
-              index--;
-              updateSlider();
-            });
-
-            next.addEventListener("click", function () {
-              index++;
-              updateSlider();
-            });
-
-            viewport.addEventListener(
-              "touchstart",
-              function (event) {
-                startX = event.touches[0].clientX;
-              },
-              { passive: true },
-            );
-
-            viewport.addEventListener(
-              "touchend",
-              function (event) {
-                const difference = startX - event.changedTouches[0].clientX;
-
-                if (Math.abs(difference) > 45) {
-                  index += difference > 0 ? 1 : -1;
-                  updateSlider();
-                }
-              },
-              { passive: true },
-            );
-
-            window.addEventListener("resize", updateSlider);
-
-            updateSlider();
-          });
-      });
-    </script>
-    <!-- ================= COUNTER ANIMATION ================= -->
-    <script>
-      document.addEventListener("DOMContentLoaded", function () {
-        const counterSection = document.querySelector(".company-impact");
-        const counters = document.querySelectorAll(".js-counter");
-
-        if (!counterSection || !counters.length) return;
-
-        let hasAnimated = false;
-
-        function animateCounters() {
-          if (hasAnimated) return;
-          hasAnimated = true;
-
-          counters.forEach(function (counter) {
-            const target = Number(counter.getAttribute("data-target"));
-
-            if (!Number.isFinite(target)) return;
-
-            const duration = 1800;
-            const startTime = performance.now();
-
-            function updateCounter(currentTime) {
-              const elapsed = currentTime - startTime;
-              const progress = Math.min(elapsed / duration, 1);
-
-              // Ease-out animation
-              const easedProgress = 1 - Math.pow(1 - progress, 3);
-              const currentValue = Math.floor(target * easedProgress);
-
-              counter.textContent = currentValue.toLocaleString("en-US");
-
-              if (progress < 1) {
-                requestAnimationFrame(updateCounter);
-              } else {
-                counter.textContent = target.toLocaleString("en-US");
-              }
-            }
-
-            requestAnimationFrame(updateCounter);
-          });
-        }
-
-        if ("IntersectionObserver" in window) {
-          const observer = new IntersectionObserver(
-            function (entries) {
-              entries.forEach(function (entry) {
-                if (entry.isIntersecting) {
-                  animateCounters();
-                  observer.disconnect();
-                }
-              });
-            },
-            {
-              threshold: 0.2,
-            },
-          );
-
-          observer.observe(counterSection);
-        } else {
-          animateCounters();
-        }
-      });
-    </script>
-
-    <script>
-      document.addEventListener("DOMContentLoaded", function () {
-        const section = document.querySelector("#what-we-do");
-
-        if (!section) return;
-
-        const elements = section.querySelectorAll(".reveal-on-scroll");
-
-        if (!("IntersectionObserver" in window)) {
-          elements.forEach(function (element) {
-            element.classList.add("is-visible");
-          });
-          return;
-        }
-
-        const observer = new IntersectionObserver(
-          function (entries) {
-            entries.forEach(function (entry) {
-              if (entry.isIntersecting) {
-                entry.target.classList.add("is-visible");
-                observer.unobserve(entry.target);
-              }
-            });
-          },
-          {
-            threshold: 0.12,
-          },
-        );
-
-        elements.forEach(function (element) {
-          observer.observe(element);
-        });
-      });
-    </script>
-
-    <script>
-      (() => {
-        const slider = document.getElementById("industry-slider");
-        const track = document.getElementById("industry-track");
-        const prevButton = document.getElementById("industry-prev");
-        const nextButton = document.getElementById("industry-next");
-        const currentDisplay = document.getElementById("industry-current");
-        const progressBar = document.getElementById("industry-progress-bar");
-        const progress = document.getElementById("industry-progress");
-
-        const originalCards = Array.from(track.children);
-        const total = originalCards.length;
-
-        if (!total) return;
-
-        // Clone the first cards to create a seamless loop.
-        originalCards.forEach((card) => {
-          const clone = card.cloneNode(true);
-          clone.setAttribute("aria-hidden", "true");
-          clone.querySelectorAll("img").forEach((img) => (img.alt = ""));
-          track.appendChild(clone);
-        });
-
-        let index = 0;
-        let timer;
-        let step = 0;
-        let visible = 4;
-        let startX = 0;
-
-        const reducedMotion = window.matchMedia(
-          "(prefers-reduced-motion: reduce)",
-        );
-
-        function getVisibleCount() {
-          if (window.innerWidth <= 575) return 1;
-          if (window.innerWidth <= 991) return 2;
-          return 4;
-        }
-
-        function measure() {
-          visible = getVisibleCount();
-          const card = track.querySelector(".industry-card");
-          if (!card) return;
-
-          const gap = parseFloat(getComputedStyle(track).gap) || 0;
-          step = card.getBoundingClientRect().width + gap;
-
-          // Avoid showing an empty tail on smaller screens.
-          if (index >= total) index = 0;
-          render(false);
-        }
-
-        function render(animate = true) {
-          track.style.transition = animate
-            ? "transform .7s cubic-bezier(.22, .61, .36, 1)"
-            : "none";
-
-          track.style.transform = `translate3d(${-index * step}px, 0, 0)`;
-
-          const active = (index % total) + 1;
-          currentDisplay.textContent = String(active).padStart(2, "0");
-
-          progressBar.style.width = `${(active / total) * 100}%`;
-          progress.setAttribute("aria-valuenow", active);
-        }
-
-        function next() {
-          if (index >= total) return;
-          index++;
-          render();
-
-          if (index === total) {
-            window.setTimeout(() => {
-              if (index === total) {
-                index = 0;
-                render(false);
-              }
-            }, 720);
-          }
-        }
-
-        function previous() {
-          if (index === 0) {
-            // Jump to the matching cloned position, then animate backward.
-            index = total;
-            render(false);
-
-            requestAnimationFrame(() => {
-              requestAnimationFrame(() => {
-                index = total - 1;
-                render(true);
-              });
-            });
-            return;
-          }
-
-          index--;
-          render();
-        }
-
-        function stopAutoSlide() {
-          window.clearInterval(timer);
-        }
-
-        function startAutoSlide() {
-          stopAutoSlide();
-          if (reducedMotion.matches) return;
-
-          timer = window.setInterval(next, 3500);
-        }
-
-        nextButton.addEventListener("click", () => {
-          next();
-          startAutoSlide();
-        });
-
-        prevButton.addEventListener("click", () => {
-          previous();
-          startAutoSlide();
-        });
-
-        slider.addEventListener("mouseenter", stopAutoSlide);
-        slider.addEventListener("mouseleave", startAutoSlide);
-
-        slider.addEventListener("focusin", stopAutoSlide);
-        slider.addEventListener("focusout", startAutoSlide);
-
-        slider.addEventListener(
-          "touchstart",
-          (event) => {
-            startX = event.changedTouches[0].clientX;
-          },
-          { passive: true },
-        );
-
-        slider.addEventListener(
-          "touchend",
-          (event) => {
-            const difference = event.changedTouches[0].clientX - startX;
-
-            if (Math.abs(difference) > 45) {
-              difference < 0 ? next() : previous();
-              startAutoSlide();
-            }
-          },
-          { passive: true },
-        );
-
-        document.addEventListener("visibilitychange", () => {
-          document.hidden ? stopAutoSlide() : startAutoSlide();
-        });
-
-        window.addEventListener("resize", measure);
-
-        if (reducedMotion.addEventListener) {
-          reducedMotion.addEventListener("change", startAutoSlide);
-        }
-
-        measure();
-        startAutoSlide();
-      })();
-    </script>
+    <script src="assets/js/main.js"></script>
   </body>
 </html>

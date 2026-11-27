@@ -941,7 +941,7 @@ a {
   will-change: transform;
 }
 .apnp-product {
-  flex: 0 0 calc((100% - 24px) / 3);
+  flex: 0 0 calc((100% - 24px) / 2);
   min-width: 0;
   overflow: hidden;
   border: 1px solid rgba(37, 147, 218, 0.3);
@@ -958,7 +958,7 @@ a {
 .apnp-product-image {
   position: relative;
   display: block;
-  height: 118px;
+  /* height: 118px; */
   overflow: hidden;
   background: #10283a;
 }
@@ -4076,6 +4076,369 @@ a {
   }
 }
 
+/* =========================================
+   COMPACT ENGINEERING FOOTER
+========================================= */
+
+.engineering-footer {
+  padding: 30px 0 0;
+}
+
+/* Main Footer Layout */
+
+.engineering-footer__main {
+  align-items: flex-start;
+  row-gap: 24px;
+  padding-bottom: 20px;
+  --bs-gutter-x: 28px;
+}
+
+/* =========================================
+   COMPANY INFORMATION
+========================================= */
+
+.engineering-footer__logo {
+  margin-bottom: 14px;
+}
+
+.engineering-footer__logo img {
+  max-width: 190px;
+  max-height: 65px;
+  height: auto;
+  object-fit: contain;
+}
+
+.engineering-footer__description {
+  max-width: 100%;
+  margin: 0 0 16px;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.75;
+}
+
+/* Social Media Icons */
+
+.engineering-footer__socials {
+  gap: 8px;
+}
+
+.engineering-footer__social {
+  width: 34px;
+  height: 34px;
+  font-size: 14px;
+  border-radius: 6px;
+}
+
+/* =========================================
+   FOOTER HEADINGS
+========================================= */
+
+.engineering-footer__heading {
+  margin: 0 0 15px;
+  padding-bottom: 10px;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.engineering-footer__heading::after {
+  width: 30px;
+  height: 2px;
+}
+
+/* =========================================
+   CONTACT INFORMATION
+========================================= */
+
+.engineering-footer__contact {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 8px;
+}
+
+.engineering-footer__contact .engineering-footer__heading {
+  margin-bottom: 5px;
+}
+
+.engineering-footer__contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin: 0;
+  padding: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  text-decoration: none;
+  min-width: 0;
+}
+
+/* Compact Contact Icons */
+
+.engineering-footer__contact-icon {
+  width: 27px;
+  height: 27px;
+  flex: 0 0 27px;
+  font-size: 12px;
+  margin-top: 0;
+  border-radius: 5px;
+}
+
+/* Contact Text */
+
+.engineering-footer__contact-item > span:last-child {
+  min-width: 0;
+  padding-top: 3px;
+  overflow-wrap: anywhere;
+}
+
+/* Address Labels */
+
+.engineering-footer__contact-item b {
+  color: var(--engineering-footer-white);
+  font-weight: 600;
+}
+
+/* Phone and Email Alignment */
+
+.engineering-footer__contact-item[href^="tel:"],
+.engineering-footer__contact-item[href^="mailto:"] {
+  align-items: center;
+}
+
+.engineering-footer__contact-item[href^="tel:"] > span:last-child,
+.engineering-footer__contact-item[href^="mailto:"] > span:last-child {
+  padding-top: 0;
+}
+
+/* =========================================
+   COMPACT GOOGLE REVIEW CARD
+========================================= */
+
+.engineering-footer__review-card {
+  height: auto;
+  min-height: 0;
+  padding: 18px;
+  border-radius: 10px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+/* Review Card Top */
+
+.engineering-footer__review-top {
+  gap: 9px;
+  margin-bottom: 14px;
+}
+
+.engineering-footer__google-icon {
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  font-size: 22px;
+  border-radius: 7px;
+}
+
+.engineering-footer__review-label {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  line-height: 1.4;
+}
+
+/* Review Title */
+
+.engineering-footer__review-title {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.4;
+  margin: 0 0 8px;
+  letter-spacing: -0.3px;
+}
+
+/* Review Description */
+
+.engineering-footer__review-description {
+  font-size: 12.5px;
+  line-height: 1.65;
+  margin: 0 0 12px;
+}
+
+/* Google Review Stars */
+
+.engineering-footer__review-stars {
+  gap: 4px;
+  margin-bottom: 13px;
+  font-size: 14px;
+}
+
+/* Review Button */
+
+.engineering-footer__review-button {
+  min-height: 36px;
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 6px;
+  gap: 8px;
+}
+
+.engineering-footer__review-button i {
+  font-size: 12px;
+}
+
+/* Review Note */
+
+.engineering-footer__review-note {
+  margin-top: 8px;
+  font-size: 10.5px;
+  line-height: 1.5;
+}
+
+/* =========================================
+   COPYRIGHT SECTION
+========================================= */
+
+.engineering-footer__bottom {
+  padding: 12px 0;
+  gap: 8px 20px;
+}
+
+.engineering-footer__copyright,
+.engineering-footer__credit {
+  font-size: 11.5px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* =========================================
+   DESKTOP CONTACT LAYOUT
+========================================= */
+
+@media (min-width: 1200px) {
+  .engineering-footer__contact {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 12px;
+    row-gap: 8px;
+  }
+
+  /* Heading, Addresses and Emails Full Width */
+
+  .engineering-footer__contact .engineering-footer__heading,
+  .engineering-footer__contact-item[href^="https://maps.google.com"],
+  .engineering-footer__contact-item[href^="mailto:"] {
+    grid-column: 1 / -1;
+  }
+
+  /* Both Phone Numbers in One Row */
+
+  .engineering-footer__contact-item[href^="tel:"] {
+    grid-column: auto;
+  }
+
+  .engineering-footer__contact-item[href^="tel:"] > span:last-child {
+    white-space: nowrap;
+  }
+}
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+
+@media (max-width: 991.98px) {
+  .engineering-footer {
+    padding-top: 30px;
+  }
+
+  .engineering-footer__main {
+    row-gap: 25px;
+    padding-bottom: 22px;
+    --bs-gutter-x: 24px;
+  }
+
+  .engineering-footer__logo img {
+    max-width: 180px;
+    max-height: 60px;
+  }
+
+  .engineering-footer__review-card {
+    padding: 18px;
+    min-height: 0;
+  }
+
+  .engineering-footer__review-column {
+    width: 100%;
+  }
+}
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 767.98px) {
+  .engineering-footer {
+    padding-top: 25px;
+  }
+
+  .engineering-footer__main {
+    row-gap: 24px;
+    padding-bottom: 20px;
+  }
+
+  .engineering-footer__logo {
+    margin-bottom: 12px;
+  }
+
+  .engineering-footer__logo img {
+    max-width: 175px;
+    max-height: 60px;
+  }
+
+  .engineering-footer__description {
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 14px;
+  }
+
+  .engineering-footer__heading {
+    font-size: 16px;
+    margin-bottom: 12px;
+  }
+
+  .engineering-footer__contact {
+    gap: 9px;
+  }
+
+  .engineering-footer__contact-item {
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .engineering-footer__review-card {
+    padding: 18px;
+  }
+
+  .engineering-footer__review-title {
+    font-size: 17px;
+  }
+
+  .engineering-footer__bottom {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 5px;
+    padding: 12px 0;
+  }
+
+  .engineering-footer__credit {
+    text-align: center;
+  }
+
+  .engineering-footer__copyright,
+  .engineering-footer__credit {
+    font-size: 11px;
+  }
+}
+
 /* ==================== END FOOTER CSS ==================== */
 .topbar-info a {
   color: var(--soft);
@@ -4369,7 +4732,7 @@ a {
   margin: 0;
   color: var(--navy);
   font-family: "Manrope", sans-serif;
-  font-size: 18px;
+  font-size: 15px;
   font-weight: 800;
   line-height: 1.45;
 }
@@ -10876,5 +11239,817 @@ a {
   .client-logo img,
   .client-logo::after {
     transition: none;
+  }
+}
+.industry-footer-text a {
+  text-decoration: none;
+}
+/* =========================================
+   SERVICE CARD BACKGROUND IMAGES
+========================================= */
+
+.svc-redesign-card.card1 {
+  --card-bg: url("/assets/img/industries/industrial-fabrication.jpg");
+}
+
+.svc-redesign-card.card2 {
+  --card-bg: url("/assets/img/industries/industrial-automation.jpg");
+}
+
+.svc-redesign-card.card3 {
+  --card-bg: url("/assets/img/industries/industrial-processing-equipment.jpg");
+}
+
+.svc-redesign-card.card4 {
+  --card-bg: url("/assets/img/industries/reconditioning.jpg");
+}
+
+.svc-redesign-card.card5 {
+  --card-bg: url("/assets/img/industries/customized-solutions.jpg");
+}
+
+.svc-redesign-card.card6 {
+  --card-bg: url("/assets/img/industries/fast-quick-service.jpg");
+}
+
+/* =========================================
+   SERVICE CARD DESIGN
+========================================= */
+
+.svc-redesign-section .svc-redesign-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 320px;
+  height: 100%;
+  padding: 28px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 12px;
+  background: #101b29;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+  transition:
+    transform 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+/* Background Image Layer */
+
+.svc-redesign-section .svc-redesign-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--card-bg);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  border-radius: inherit;
+  z-index: -2;
+  transform: scale(1);
+  transition: transform 0.7s ease;
+}
+
+/* Gradient Overlay Layer */
+
+.svc-redesign-section .svc-redesign-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    180deg,
+    rgba(8, 18, 30, 0.2) 0%,
+    rgba(8, 18, 30, 0.35) 25%,
+    rgba(8, 18, 30, 0.85) 55%,
+    rgba(8, 18, 30, 0.97) 100%
+  );
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* =========================================
+   CARD TOP - ICON AND NUMBER
+========================================= */
+
+.svc-redesign-card .svc-redesign-card-top {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 65px;
+}
+
+/* Service Icon */
+
+.svc-redesign-card .svc-redesign-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 55px;
+  height: 55px;
+  background: rgba(8, 18, 30, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 10px;
+  backdrop-filter: blur(6px);
+  color: #ffffff;
+  transition: all 0.4s ease;
+}
+
+.svc-redesign-card .svc-redesign-icon i {
+  font-size: 25px;
+  color: #ffffff;
+}
+
+/* Card Number */
+
+.svc-redesign-card .svc-redesign-number {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: #ffffff;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
+}
+
+/* =========================================
+   CARD TEXT CONTENT
+========================================= */
+
+.svc-redesign-card .svc-redesign-card-content {
+  position: relative;
+  z-index: 2;
+  margin-top: auto;
+  background: transparent;
+  opacity: 1;
+  filter: none;
+}
+
+/* Service Heading */
+
+.svc-redesign-card .svc-redesign-card-content h3 {
+  position: relative;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.3px;
+  color: #ffffff;
+  margin: 0 0 12px;
+  padding-bottom: 14px;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
+}
+
+/* Small Decorative Line */
+
+.svc-redesign-card .svc-redesign-card-content h3::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 35px;
+  height: 2px;
+  background: #ffffff;
+  border-radius: 3px;
+  transition: width 0.4s ease;
+}
+
+/* Service Description */
+
+.svc-redesign-card .svc-redesign-card-content p {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.8;
+  letter-spacing: 0.1px;
+  color: #e2e8f0;
+  margin: 0;
+  opacity: 1;
+}
+
+/* =========================================
+   HOVER EFFECTS
+========================================= */
+
+.svc-redesign-section .svc-redesign-card:hover {
+  transform: translateY(-6px);
+  background-color: #101b29;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.18);
+}
+
+/* Background Image Zoom */
+
+.svc-redesign-section .svc-redesign-card:hover::before {
+  transform: scale(1.08);
+}
+
+/* Icon Hover */
+
+.svc-redesign-card:hover .svc-redesign-icon {
+  background: #ffffff;
+  border-color: #ffffff;
+}
+
+.svc-redesign-card:hover .svc-redesign-icon i {
+  color: #101b29;
+}
+
+/* Heading Line Animation */
+
+.svc-redesign-card:hover .svc-redesign-card-content h3::after {
+  width: 65px;
+}
+
+/* Maintain Text Color on Hover */
+
+.svc-redesign-card:hover .svc-redesign-card-content h3 {
+  color: #ffffff;
+}
+
+.svc-redesign-card:hover .svc-redesign-card-content p {
+  color: #e2e8f0;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 991px) {
+  .svc-redesign-section .svc-redesign-card {
+    min-height: 300px;
+    padding: 25px;
+  }
+
+  .svc-redesign-card .svc-redesign-card-content h3 {
+    font-size: 21px;
+  }
+}
+
+@media (max-width: 575px) {
+  .svc-redesign-section .svc-redesign-card {
+    min-height: 290px;
+    padding: 22px;
+  }
+
+  .svc-redesign-card .svc-redesign-card-top {
+    margin-bottom: 50px;
+  }
+
+  .svc-redesign-card .svc-redesign-card-content h3 {
+    font-size: 20px;
+  }
+
+  .svc-redesign-card .svc-redesign-card-content p {
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .svc-redesign-card .svc-redesign-icon {
+    width: 48px;
+    height: 48px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .svc-redesign-section .svc-redesign-card,
+  .svc-redesign-section .svc-redesign-card::before {
+    transition: none;
+  }
+
+  .svc-redesign-section .svc-redesign-card:hover,
+  .svc-redesign-section .svc-redesign-card:hover::before {
+    transform: none;
+  }
+}
+
+/* =========================================
+   DOWNLOAD BROCHURE MODAL
+========================================= */
+
+.brochure-modal {
+  --brochure-primary: #10283e;
+  --brochure-accent: #70c5ff;
+  --brochure-text: #64748b;
+  --brochure-border: #dce3ea;
+}
+
+.brochure-modal .modal-dialog {
+  max-width: 460px;
+}
+
+.brochure-modal .modal-content {
+  position: relative;
+  border: 0;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+}
+
+.brochure-modal .modal-body {
+  padding: 28px 30px;
+}
+
+/* Close Button */
+
+.brochure-close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  z-index: 5;
+  font-size: 12px;
+  box-shadow: none;
+}
+
+/* Heading */
+
+.brochure-heading {
+  margin-bottom: 22px;
+}
+
+.brochure-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 14px;
+  border-radius: 10px;
+  background: #eaf2f8;
+  color: var(--brochure-primary);
+  font-size: 24px;
+}
+
+.brochure-heading h3 {
+  margin: 0 0 8px;
+  font-size: 25px;
+  font-weight: 650;
+  line-height: 1.3;
+  letter-spacing: -0.5px;
+  color: var(--brochure-primary);
+}
+
+.brochure-heading p {
+  margin: 0;
+  color: var(--brochure-text);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* Form Fields */
+
+.brochure-form-group {
+  margin-bottom: 14px;
+}
+
+.brochure-form-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #243649;
+}
+
+.brochure-form-group .form-control {
+  width: 100%;
+  min-height: 43px;
+  padding: 10px 13px;
+  border: 1px solid var(--brochure-border);
+  border-radius: 6px;
+  background: #ffffff;
+  color: #10283e;
+  font-size: 13px;
+  box-shadow: none;
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.brochure-form-group .form-control::placeholder {
+  color: #94a3b8;
+}
+
+.brochure-form-group .form-control:focus {
+  border-color: #3479ae;
+  box-shadow: 0 0 0 3px rgba(52, 121, 174, 0.09);
+}
+
+.brochure-form-group textarea.form-control {
+  min-height: 80px;
+  resize: vertical;
+}
+
+/* Submit Button */
+
+.brochure-submit-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 46px;
+  padding: 12px 15px;
+  border: 1px solid var(--brochure-primary);
+  border-radius: 6px;
+  background: var(--brochure-primary);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.brochure-submit-btn:hover {
+  background: #1c4669;
+  border-color: #1c4669;
+}
+
+.brochure-submit-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.brochure-submit-btn i {
+  font-size: 16px;
+}
+
+/* Privacy Text */
+
+.brochure-privacy {
+  margin: 12px 0 0;
+  font-size: 11px;
+  line-height: 1.6;
+  text-align: center;
+  color: #64748b;
+}
+
+.brochure-privacy i {
+  margin-right: 3px;
+  color: #3479ae;
+}
+
+/* Form Response */
+
+.brochure-response {
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.brochure-response.success {
+  color: #166534;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+}
+
+.brochure-response.error {
+  color: #b91c1c;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+}
+
+/* Hidden Spam Protection Field */
+
+.brochure-honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 575px) {
+  .brochure-modal .modal-dialog {
+    margin: 15px;
+  }
+
+  .brochure-modal .modal-body {
+    padding: 23px 20px;
+  }
+
+  .brochure-heading h3 {
+    font-size: 22px;
+  }
+
+  .brochure-form-group .form-control {
+    font-size: 16px;
+  }
+}
+
+/* =========================================
+   DOWNLOAD BROCHURE MODAL
+========================================= */
+
+.brochure-modal {
+  --brochure-primary: #10283e;
+  --brochure-accent: #70c5ff;
+  --brochure-text: #64748b;
+  --brochure-border: #dce3ea;
+  --brochure-white: #ffffff;
+}
+
+.brochure-modal .modal-dialog {
+  max-width: 500px;
+}
+
+.brochure-modal .modal-content {
+  position: relative;
+  overflow: hidden;
+  border: 0;
+  border-radius: 14px;
+  background: var(--brochure-white);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+}
+
+.brochure-modal .modal-content::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, #10283e, #70c5ff);
+  z-index: 2;
+}
+
+.brochure-modal .modal-body {
+  padding: 26px 28px;
+}
+
+/* =========================================
+   CLOSE BUTTON
+========================================= */
+
+.brochure-modal .brochure-close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  z-index: 5;
+  font-size: 12px;
+  opacity: 0.7;
+  box-shadow: none;
+}
+
+.brochure-modal .brochure-close:hover {
+  opacity: 1;
+}
+
+/* =========================================
+   MODAL HEADING
+========================================= */
+
+.brochure-heading {
+  margin-bottom: 20px;
+}
+
+.brochure-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  margin-bottom: 12px;
+  border-radius: 10px;
+  background: #eaf2f8;
+  color: var(--brochure-primary);
+  font-size: 23px;
+}
+
+.brochure-heading h3 {
+  margin: 0 0 7px;
+  color: var(--brochure-primary);
+  font-size: 25px;
+  font-weight: 650;
+  line-height: 1.3;
+  letter-spacing: -0.5px;
+}
+
+.brochure-heading p {
+  margin: 0;
+  color: var(--brochure-text);
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+/* =========================================
+   FORM GROUPS
+========================================= */
+
+.brochure-form-group {
+  margin-bottom: 13px;
+}
+
+.brochure-form-group label {
+  display: block;
+  margin-bottom: 6px;
+  color: #243649;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.brochure-form-group label span {
+  color: #dc2626;
+}
+
+/* Input and Select Fields */
+
+.brochure-modal .brochure-form-group .form-control,
+.brochure-modal .brochure-form-group .form-select {
+  width: 100%;
+  min-height: 43px;
+  padding: 10px 12px;
+  border: 1px solid var(--brochure-border);
+  border-radius: 6px;
+  background-color: #ffffff;
+  color: var(--brochure-primary);
+  font-size: 13px;
+  line-height: 1.5;
+  box-shadow: none;
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+/* Select Dropdown */
+
+.brochure-modal .brochure-form-group .form-select {
+  padding-right: 35px;
+  cursor: pointer;
+}
+
+.brochure-form-group .form-select:invalid {
+  color: #94a3b8;
+}
+
+.brochure-form-group .form-select option {
+  color: #10283e;
+  background: #ffffff;
+}
+
+/* Placeholder */
+
+.brochure-form-group .form-control::placeholder {
+  color: #94a3b8;
+  opacity: 1;
+}
+
+/* Focus Effect */
+
+.brochure-modal .brochure-form-group .form-control:focus,
+.brochure-modal .brochure-form-group .form-select:focus {
+  outline: none;
+  border-color: #3479ae;
+  box-shadow: 0 0 0 3px rgba(52, 121, 174, 0.09);
+}
+
+/* Textarea */
+
+.brochure-modal .brochure-form-group textarea.form-control {
+  min-height: 78px;
+  resize: vertical;
+}
+
+/* =========================================
+   SUBMIT BUTTON
+========================================= */
+
+.brochure-submit-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 45px;
+  padding: 12px 15px;
+  border: 1px solid var(--brochure-primary);
+  border-radius: 6px;
+  background: var(--brochure-primary);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+  cursor: pointer;
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.brochure-submit-btn:hover {
+  background: #1c4669;
+  border-color: #1c4669;
+  transform: translateY(-1px);
+}
+
+.brochure-submit-btn i {
+  font-size: 16px;
+}
+
+.brochure-submit-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* =========================================
+   PRIVACY INFORMATION
+========================================= */
+
+.brochure-privacy {
+  margin: 12px 0 0;
+  color: #64748b;
+  font-size: 11px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.brochure-privacy i {
+  margin-right: 3px;
+  color: #3479ae;
+}
+
+/* =========================================
+   FORM RESPONSE
+========================================= */
+
+.brochure-response {
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+.brochure-response[hidden] {
+  display: none !important;
+}
+
+.brochure-response.success {
+  border: 1px solid #bbf7d0;
+  background: #f0fdf4;
+  color: #166534;
+}
+
+.brochure-response.error {
+  border: 1px solid #fecaca;
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+/* =========================================
+   HONEYPOT SPAM PROTECTION
+========================================= */
+
+.brochure-honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 575.98px) {
+  .brochure-modal .modal-dialog {
+    margin: 15px;
+  }
+
+  .brochure-modal .modal-body {
+    padding: 22px 20px;
+  }
+
+  .brochure-heading {
+    margin-bottom: 16px;
+  }
+
+  .brochure-heading h3 {
+    font-size: 22px;
+  }
+
+  .brochure-icon {
+    width: 42px;
+    height: 42px;
+    font-size: 21px;
+  }
+
+  .brochure-modal .brochure-form-group .form-control,
+  .brochure-modal .brochure-form-group .form-select {
+    font-size: 16px;
+  }
+
+  .brochure-modal .row {
+    --bs-gutter-y: 0;
+  }
+
+  .brochure-submit-btn {
+    font-size: 12px;
   }
 }
