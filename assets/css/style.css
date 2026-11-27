@@ -11253,23 +11253,23 @@ a {
 }
 
 .svc-redesign-card.card2 {
-  --card-bg: url("/assets/img/industries/industrial-automation.jpg");
+  --card-bg: url("../img/industries/industrial-automation.jpg");
 }
 
 .svc-redesign-card.card3 {
-  --card-bg: url("/assets/img/industries/industrial-processing-equipment.jpg");
+  --card-bg: url("../img/industries/industrial-processing-equipment.jpg");
 }
 
 .svc-redesign-card.card4 {
-  --card-bg: url("/assets/img/industries/reconditioning.jpg");
+  --card-bg: url("../img/industries/reconditioning.jpg");
 }
 
 .svc-redesign-card.card5 {
-  --card-bg: url("/assets/img/industries/customized-solutions.jpg");
+  --card-bg: url("../img/industries/customized-solutions.jpg");
 }
 
 .svc-redesign-card.card6 {
-  --card-bg: url("/assets/img/industries/fast-quick-service.jpg");
+  --card-bg: url("../img/industries/fast-quick-service.jpg");
 }
 
 /* =========================================
