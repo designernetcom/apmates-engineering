@@ -152,9 +152,18 @@
                 <a class="nav-link" href="gallery.html">Gallery</a>
               </li>
 
+              <li class="nav-item">
+                <a class="nav-link" href="contact.html">Contact </a>
+              </li>
+
               <li class="nav-item ms-lg-3 quote-item">
-                <a class="btn btn-brand" href="contact.html">
-                  <span>Contact Us</span>
+                <a
+                  class="btn btn-brand"
+                  href="#brochureModal"
+                  data-bs-toggle="modal"
+                  data-bs-target="#brochureModal"
+                >
+                  <span>Download Brochure</span>
                   <i class="bi bi-arrow-up-right"></i>
                 </a>
               </li>
@@ -163,6 +172,177 @@
         </div>
       </nav>
     </header>
+
+    <div
+      class="modal fade brochure-modal"
+      id="brochureModal"
+      tabindex="-1"
+      aria-labelledby="brochureModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+          <!-- Close Button -->
+          <button
+            type="button"
+            class="btn-close brochure-close"
+            data-bs-dismiss="modal"
+            aria-label="Close"
+          ></button>
+
+          <div class="modal-body">
+            <!-- Heading -->
+            <div class="brochure-heading">
+              <div class="brochure-icon">
+                <i class="bi bi-file-earmark-arrow-down"></i>
+              </div>
+
+              <h3 id="brochureModalLabel">Download Catalogue</h3>
+
+              <p>
+                Select your preferred catalogue and fill in your details to
+                download.
+              </p>
+            </div>
+
+            <!-- Catalogue Form -->
+            <form id="brochureForm" action="/brochure.php" method="POST">
+              <!-- Select Catalogue -->
+              <div class="brochure-form-group">
+                <label for="brochureCatalogue">
+                  Select Catalogue <span>*</span>
+                </label>
+
+                <select
+                  class="form-select"
+                  id="brochureCatalogue"
+                  name="catalogue"
+                  required
+                >
+                  <option value="" selected disabled>Select Catalogue</option>
+
+                  <option value="descaling">Descaling Machine Catalogue</option>
+
+                  <option value="industrial">
+                    Industrial Equipment Catalogue
+                  </option>
+                </select>
+              </div>
+
+              <!-- Full Name -->
+              <div class="brochure-form-group">
+                <label for="brochureName"> Full Name <span>*</span> </label>
+
+                <input
+                  type="text"
+                  class="form-control"
+                  id="brochureName"
+                  name="full_name"
+                  placeholder="Enter your full name"
+                  autocomplete="name"
+                  maxlength="100"
+                  required
+                />
+              </div>
+
+              <div class="row g-3">
+                <!-- Mobile Number -->
+                <div class="col-md-6">
+                  <div class="brochure-form-group">
+                    <label for="brochurePhone">
+                      Mobile Number <span>*</span>
+                    </label>
+
+                    <input
+                      type="tel"
+                      class="form-control"
+                      id="brochurePhone"
+                      name="phone"
+                      placeholder="Mobile number"
+                      autocomplete="tel"
+                      inputmode="numeric"
+                      pattern="[0-9]{10}"
+                      maxlength="10"
+                      title="Enter a valid 10-digit mobile number"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <!-- Email Address -->
+                <div class="col-md-6">
+                  <div class="brochure-form-group">
+                    <label for="brochureEmail">
+                      Email Address <span>*</span>
+                    </label>
+
+                    <input
+                      type="email"
+                      class="form-control"
+                      id="brochureEmail"
+                      name="email"
+                      placeholder="Email address"
+                      autocomplete="email"
+                      maxlength="150"
+                      required
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Message -->
+              <div class="brochure-form-group">
+                <label for="brochureMessage"> Message </label>
+
+                <textarea
+                  class="form-control"
+                  id="brochureMessage"
+                  name="message"
+                  rows="3"
+                  maxlength="2000"
+                  placeholder="Enter your requirements"
+                ></textarea>
+              </div>
+
+              <!-- Honeypot Spam Protection -->
+              <div class="brochure-honeypot" aria-hidden="true">
+                <input
+                  type="text"
+                  name="website"
+                  tabindex="-1"
+                  autocomplete="off"
+                />
+              </div>
+
+              <!-- Success / Error Response -->
+              <div
+                id="brochureResponse"
+                class="brochure-response"
+                role="status"
+                aria-live="polite"
+                hidden
+              ></div>
+
+              <!-- Submit Button -->
+              <button
+                type="submit"
+                class="brochure-submit-btn"
+                id="brochureSubmitBtn"
+              >
+                <i class="bi bi-download"></i>
+                <span>Submit &amp; Download Catalogue</span>
+              </button>
+
+              <!-- Privacy Information -->
+              <p class="brochure-privacy">
+                <i class="bi bi-shield-check"></i>
+                Your information will be used to respond to your enquiry.
+              </p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
 
     <main id="main">
       <section class="apm-contact" id="contact">

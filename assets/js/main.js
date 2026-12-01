@@ -1,168 +1,709 @@
 //  ================= PRODUCT CATEGORY SLIDER =================
 
+/* =========================================
+   PRODUCT CATEGORY TABS & AUTO SLIDER
+========================================= */
+
 document.addEventListener("DOMContentLoaded", function () {
-  document
-    .querySelectorAll(".ap-new-products .apnp-category")
-    .forEach(function (category) {
-      const slider = category.querySelector(".apnp-slider");
-      const viewport = category.querySelector(".apnp-slider-window");
-      const track = category.querySelector(".apnp-slider-track");
-      const prev = category.querySelector(".apnp-prev");
-      const next = category.querySelector(".apnp-next");
-      const count = category.querySelector(".apnp-slider-count strong");
-      const progress = category.querySelector(".apnp-progress span");
+  const sections = document.querySelectorAll(".ap-new-products");
 
-      if (!slider || !viewport || !track) return;
+  sections.forEach(function (section) {
+    const tabs = Array.from(section.querySelectorAll(".apnp-tab"));
 
-      const products = Array.from(track.querySelectorAll(".apnp-product"));
+    const panels = Array.from(section.querySelectorAll(".apnp-tab-panel"));
 
-      if (!products.length) return;
+    const sliderInstances = new Map();
 
-      let index = 0;
-      let startX = 0;
-      let autoSlideInterval = null;
+    const autoplayDelay = 3000;
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    /* =====================================
+       INITIALIZE PRODUCT SLIDERS
+    ====================================== */
+
+    panels.forEach(function (panel) {
+      const slider = panel.querySelector(".apnp-slider");
+
+      const track = panel.querySelector(".apnp-slider-track");
+
+      const sliderWindow = panel.querySelector(".apnp-slider-window");
+
+      const products = Array.from(panel.querySelectorAll(".apnp-product"));
+
+      const prevBtn = panel.querySelector(".apnp-prev");
+
+      const nextBtn = panel.querySelector(".apnp-next");
+
+      const currentCount = panel.querySelector(".apnp-slider-count strong");
+
+      const totalCount = panel.querySelector(".apnp-slider-count span");
+
+      const progressBar = panel.querySelector(".apnp-progress span");
+
+      if (
+        !slider ||
+        !track ||
+        !sliderWindow ||
+        !products.length ||
+        !prevBtn ||
+        !nextBtn
+      ) {
+        return;
+      }
+
+      let currentIndex = 0;
+      let autoplayTimer = null;
+
       let isHovered = false;
+      let isFocused = false;
       let isTouching = false;
 
-      const autoSlideDelay = 3000;
+      let touchStartX = 0;
+      let touchStartY = 0;
+
+      /* =====================================
+         RESPONSIVE PRODUCT COUNT
+      ====================================== */
 
       function getVisibleCount() {
-        return 2;
+        const visibleCount = parseInt(
+          window.getComputedStyle(track).getPropertyValue("--apnp-visible"),
+          10,
+        );
+
+        return Math.max(1, visibleCount || 4);
       }
+
+      /* Maximum Slide Position */
 
       function getMaxIndex() {
         return Math.max(0, products.length - getVisibleCount());
       }
 
-      function updateSlider() {
+      /* Check Active Category */
+
+      function isActivePanel() {
+        return panel.classList.contains("active") && !panel.hidden;
+      }
+
+      /* Calculate Product Width With Gap */
+
+      function getSlideWidth() {
+        const trackStyle = window.getComputedStyle(track);
+
+        const gap = parseFloat(trackStyle.columnGap || trackStyle.gap) || 0;
+
+        const productWidth = products[0].getBoundingClientRect().width;
+
+        return productWidth + gap;
+      }
+
+      /* =====================================
+         UPDATE SLIDER
+      ====================================== */
+
+      function updateSlider(animate = true) {
+        if (!isActivePanel()) {
+          return;
+        }
+
         const maxIndex = getMaxIndex();
 
-        index = Math.max(0, Math.min(index, maxIndex));
+        const visibleCount = getVisibleCount();
 
-        const currentProduct = products[index];
+        currentIndex = Math.max(0, Math.min(currentIndex, maxIndex));
 
-        if (currentProduct) {
-          track.style.transform =
-            "translateX(-" + currentProduct.offsetLeft + "px)";
+        const slideWidth = getSlideWidth();
+
+        const translateX = currentIndex * slideWidth;
+
+        track.style.transition =
+          animate && !reducedMotion.matches ? "" : "none";
+
+        track.style.transform = `translate3d(-${translateX}px, 0, 0)`;
+
+        /* Update Current Count */
+
+        if (currentCount) {
+          currentCount.textContent = String(currentIndex + 1).padStart(2, "0");
         }
 
-        if (count) {
-          count.textContent = String(index + 1).padStart(2, "0");
+        /* Update Total Products */
+
+        if (totalCount) {
+          totalCount.textContent =
+            "/ " + String(products.length).padStart(2, "0");
         }
 
-        const percentage = ((index + 1) / (maxIndex + 1)) * 100;
+        /* Update Progress Bar */
 
-        if (progress) {
-          progress.style.width = percentage + "%";
+        if (progressBar) {
+          const progress = ((currentIndex + 1) / (maxIndex + 1)) * 100;
+
+          progressBar.style.width = `${progress}%`;
         }
 
-        if (prev) {
-          prev.disabled = index === 0;
-          prev.style.opacity = prev.disabled ? ".45" : "1";
-        }
+        /* Disable Navigation When Not Required */
 
-        if (next) {
-          next.disabled = index === maxIndex;
-          next.style.opacity = next.disabled ? ".45" : "1";
-        }
-      }
+        prevBtn.disabled = maxIndex === 0;
 
-      // Automatic Slide
-      function startAutoSlide() {
-        stopAutoSlide();
+        nextBtn.disabled = maxIndex === 0;
 
-        if (getMaxIndex() === 0 || isHovered || isTouching) return;
+        /* Accessibility For Hidden Products */
 
-        autoSlideInterval = setInterval(function () {
-          if (index >= getMaxIndex()) {
-            index = 0;
-          } else {
-            index++;
-          }
+        products.forEach(function (product, index) {
+          const isVisible =
+            index >= currentIndex && index < currentIndex + visibleCount;
 
-          updateSlider();
-        }, autoSlideDelay);
-      }
+          product.toggleAttribute("inert", !isVisible);
 
-      // Stop Automatic Slide
-      function stopAutoSlide() {
-        clearInterval(autoSlideInterval);
-        autoSlideInterval = null;
-      }
-
-      // Previous Button
-      if (prev) {
-        prev.addEventListener("click", function () {
-          index--;
-          updateSlider();
-          startAutoSlide();
+          product.setAttribute("aria-hidden", String(!isVisible));
         });
       }
 
-      // Next Button
-      if (next) {
-        next.addEventListener("click", function () {
-          index++;
-          updateSlider();
-          startAutoSlide();
-        });
+      /* =====================================
+         NEXT SLIDE
+      ====================================== */
+
+      function nextSlide() {
+        if (!isActivePanel()) {
+          return;
+        }
+
+        const maxIndex = getMaxIndex();
+
+        if (maxIndex === 0) {
+          return;
+        }
+
+        currentIndex = currentIndex >= maxIndex ? 0 : currentIndex + 1;
+
+        updateSlider();
       }
 
-      // Pause on Mouse Hover
+      /* =====================================
+         PREVIOUS SLIDE
+      ====================================== */
+
+      function prevSlide() {
+        if (!isActivePanel()) {
+          return;
+        }
+
+        const maxIndex = getMaxIndex();
+
+        if (maxIndex === 0) {
+          return;
+        }
+
+        currentIndex = currentIndex <= 0 ? maxIndex : currentIndex - 1;
+
+        updateSlider();
+      }
+
+      /* =====================================
+         AUTOPLAY FUNCTIONALITY
+      ====================================== */
+
+      function stopAutoplay() {
+        if (autoplayTimer !== null) {
+          clearInterval(autoplayTimer);
+
+          autoplayTimer = null;
+        }
+      }
+
+      function startAutoplay() {
+        stopAutoplay();
+
+        if (
+          !isActivePanel() ||
+          isHovered ||
+          isFocused ||
+          isTouching ||
+          document.hidden ||
+          reducedMotion.matches ||
+          getMaxIndex() === 0
+        ) {
+          return;
+        }
+
+        autoplayTimer = setInterval(nextSlide, autoplayDelay);
+      }
+
+      /* Next Button Click */
+
+      nextBtn.addEventListener("click", function () {
+        nextSlide();
+
+        startAutoplay();
+      });
+
+      /* Previous Button Click */
+
+      prevBtn.addEventListener("click", function () {
+        prevSlide();
+
+        startAutoplay();
+      });
+
+      /* =====================================
+         PAUSE AUTOPLAY ON HOVER
+      ====================================== */
+
       slider.addEventListener("mouseenter", function () {
         isHovered = true;
-        stopAutoSlide();
+
+        stopAutoplay();
       });
 
-      // Resume when Mouse Leaves
       slider.addEventListener("mouseleave", function () {
         isHovered = false;
-        startAutoSlide();
+
+        startAutoplay();
       });
 
-      // Mobile Touch Start
-      viewport.addEventListener(
+      /* Pause On Keyboard Focus */
+
+      slider.addEventListener("focusin", function () {
+        isFocused = true;
+
+        stopAutoplay();
+      });
+
+      slider.addEventListener("focusout", function (event) {
+        if (!slider.contains(event.relatedTarget)) {
+          isFocused = false;
+
+          startAutoplay();
+        }
+      });
+
+      /* =====================================
+         MOBILE TOUCH SWIPE
+      ====================================== */
+
+      sliderWindow.addEventListener(
         "touchstart",
         function (event) {
-          startX = event.touches[0].clientX;
+          if (event.touches.length !== 1) {
+            return;
+          }
+
           isTouching = true;
-          stopAutoSlide();
+
+          touchStartX = event.touches[0].clientX;
+
+          touchStartY = event.touches[0].clientY;
+
+          stopAutoplay();
         },
         { passive: true },
       );
 
-      // Mobile Touch End
-      viewport.addEventListener(
+      sliderWindow.addEventListener(
         "touchend",
         function (event) {
-          const difference = startX - event.changedTouches[0].clientX;
-
-          if (Math.abs(difference) > 45) {
-            index += difference > 0 ? 1 : -1;
-            updateSlider();
+          if (!isTouching) {
+            return;
           }
 
           isTouching = false;
-          startAutoSlide();
+
+          const touchEndX = event.changedTouches[0].clientX;
+
+          const touchEndY = event.changedTouches[0].clientY;
+
+          const distanceX = touchStartX - touchEndX;
+
+          const distanceY = touchStartY - touchEndY;
+
+          if (
+            Math.abs(distanceX) > 45 &&
+            Math.abs(distanceX) > Math.abs(distanceY)
+          ) {
+            if (distanceX > 0) {
+              nextSlide();
+            } else {
+              prevSlide();
+            }
+          }
+
+          startAutoplay();
         },
         { passive: true },
       );
 
-      viewport.addEventListener("touchcancel", function () {
+      sliderWindow.addEventListener(
+        "touchcancel",
+        function () {
+          isTouching = false;
+
+          startAutoplay();
+        },
+        { passive: true },
+      );
+
+      /* =====================================
+         RESET SLIDER
+      ====================================== */
+
+      function resetSlider() {
+        currentIndex = 0;
+
+        isHovered = slider.matches(":hover");
+
+        isFocused = slider.contains(document.activeElement);
+
         isTouching = false;
-        startAutoSlide();
-      });
 
-      // Responsive Slider
-      window.addEventListener("resize", function () {
-        updateSlider();
-        startAutoSlide();
-      });
+        updateSlider(false);
+      }
 
-      // Initialize Slider
-      updateSlider();
-      startAutoSlide();
+      /* Store Slider Functions */
+
+      sliderInstances.set(panel.id, {
+        update: updateSlider,
+
+        reset: resetSlider,
+
+        start: startAutoplay,
+
+        stop: stopAutoplay,
+      });
     });
+
+    /* =====================================
+       CATEGORY TAB SWITCHING
+    ====================================== */
+
+    function activateTab(targetId) {
+      const targetPanel = panels.find(function (panel) {
+        return panel.id === targetId;
+      });
+
+      if (!targetPanel) {
+        return;
+      }
+
+      /* Stop All Existing Autoplay Timers */
+
+      sliderInstances.forEach(function (instance) {
+        instance.stop();
+      });
+
+      /* Update Active Tab Buttons */
+
+      tabs.forEach(function (tab) {
+        const isActive = tab.dataset.apnpTab === targetId;
+
+        tab.classList.toggle("active", isActive);
+
+        tab.setAttribute("aria-selected", String(isActive));
+
+        tab.tabIndex = isActive ? 0 : -1;
+      });
+
+      /* Show Selected Category */
+
+      panels.forEach(function (panel) {
+        const isActive = panel.id === targetId;
+
+        panel.classList.toggle("active", isActive);
+
+        panel.hidden = !isActive;
+      });
+
+      /* Initialize Selected Slider */
+
+      requestAnimationFrame(function () {
+        if (targetPanel.hidden) {
+          return;
+        }
+
+        const activeSlider = sliderInstances.get(targetId);
+
+        if (activeSlider) {
+          activeSlider.reset();
+
+          activeSlider.start();
+        }
+      });
+    }
+
+    /* =====================================
+       TAB CLICK EVENTS
+    ====================================== */
+
+    tabs.forEach(function (tab, index) {
+      tab.addEventListener("click", function () {
+        if (tab.classList.contains("active")) {
+          return;
+        }
+
+        activateTab(tab.dataset.apnpTab);
+      });
+
+      /* Keyboard Navigation */
+
+      tab.addEventListener("keydown", function (event) {
+        let nextIndex = index;
+
+        if (event.key === "ArrowRight") {
+          nextIndex = (index + 1) % tabs.length;
+        } else if (event.key === "ArrowLeft") {
+          nextIndex = (index - 1 + tabs.length) % tabs.length;
+        } else if (event.key === "Home") {
+          nextIndex = 0;
+        } else if (event.key === "End") {
+          nextIndex = tabs.length - 1;
+        } else {
+          return;
+        }
+
+        event.preventDefault();
+
+        tabs[nextIndex].focus();
+
+        activateTab(tabs[nextIndex].dataset.apnpTab);
+      });
+    });
+
+    /* =====================================
+       RESPONSIVE RESIZE
+    ====================================== */
+
+    let resizeTimer;
+
+    window.addEventListener("resize", function () {
+      clearTimeout(resizeTimer);
+
+      resizeTimer = setTimeout(function () {
+        sliderInstances.forEach(function (instance) {
+          instance.update(false);
+
+          instance.start();
+        });
+      }, 100);
+    });
+
+    /* =====================================
+       PAUSE WHEN BROWSER TAB IS HIDDEN
+    ====================================== */
+
+    document.addEventListener("visibilitychange", function () {
+      sliderInstances.forEach(function (instance) {
+        if (document.hidden) {
+          instance.stop();
+        } else {
+          instance.start();
+        }
+      });
+    });
+
+    /* =====================================
+       REDUCED MOTION PREFERENCE
+    ====================================== */
+
+    reducedMotion.addEventListener("change", function () {
+      sliderInstances.forEach(function (instance) {
+        instance.update(false);
+
+        instance.start();
+      });
+    });
+
+    /* =====================================
+       DEFAULT ACTIVE CATEGORY
+    ====================================== */
+
+    const defaultTab =
+      tabs.find(function (tab) {
+        return tab.classList.contains("active");
+      }) || tabs[0];
+
+    if (defaultTab) {
+      activateTab(defaultTab.dataset.apnpTab);
+    }
+  });
+});
+
+/* =========================================
+   MODERN SERVICES INTERACTION
+========================================= */
+
+document.addEventListener("DOMContentLoaded", function () {
+  const sections = document.querySelectorAll(".svc-modern-section");
+
+  sections.forEach(function (section) {
+    const items = Array.from(section.querySelectorAll(".svc-modern-item"));
+
+    const image = section.querySelector(".svc-modern-image");
+
+    const activeTitle = section.querySelector(".svc-modern-active-title");
+
+    const activeDesc = section.querySelector(".svc-modern-active-desc");
+
+    const currentNumber = section.querySelector(".svc-modern-current");
+
+    const content = section.querySelector(".svc-modern-visual-content");
+
+    const indicators = section.querySelectorAll(".svc-modern-indicator > span");
+
+    if (
+      !items.length ||
+      !image ||
+      !activeTitle ||
+      !activeDesc ||
+      !currentNumber ||
+      !content
+    ) {
+      return;
+    }
+
+    let activeIndex = 0;
+    let requestId = 0;
+    let animationTimer;
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    /* =====================================
+       PRELOAD SERVICE IMAGES
+    ====================================== */
+
+    items.forEach(function (item) {
+      const preloadImage = new Image();
+
+      preloadImage.src = item.dataset.image;
+    });
+
+    /* =====================================
+       UPDATE SELECTED SERVICE
+    ====================================== */
+
+    function updateService(index) {
+      if (index < 0 || index >= items.length || index === activeIndex) {
+        return;
+      }
+
+      activeIndex = index;
+
+      const item = items[index];
+
+      const newImage = item.dataset.image;
+
+      const newTitle = item
+        .querySelector(".svc-modern-title")
+        .textContent.trim();
+
+      const newDescription = item
+        .querySelector(".svc-modern-description")
+        .textContent.trim();
+
+      const currentRequest = ++requestId;
+
+      clearTimeout(animationTimer);
+
+      image.classList.remove("is-changing");
+
+      /* Update Active Service */
+
+      items.forEach(function (service, serviceIndex) {
+        const isActive = serviceIndex === index;
+
+        service.classList.toggle("active", isActive);
+
+        service.setAttribute("aria-pressed", String(isActive));
+      });
+
+      /* Update Indicators */
+
+      indicators.forEach(function (indicator, i) {
+        indicator.classList.toggle("active", i === index);
+      });
+
+      /* Update Text Content */
+
+      activeTitle.textContent = newTitle;
+
+      activeDesc.textContent = newDescription;
+
+      currentNumber.textContent = String(index + 1).padStart(2, "0");
+
+      /* Content Animation */
+
+      content.classList.remove("is-updated");
+
+      void content.offsetWidth;
+
+      content.classList.add("is-updated");
+
+      /* Load Selected Service Image */
+
+      const nextImage = new Image();
+
+      nextImage.onload = function () {
+        if (currentRequest !== requestId) {
+          return;
+        }
+
+        if (reducedMotion.matches) {
+          image.src = newImage;
+
+          image.alt = newTitle;
+
+          return;
+        }
+
+        image.classList.add("is-changing");
+
+        animationTimer = setTimeout(function () {
+          if (currentRequest !== requestId) {
+            return;
+          }
+
+          image.src = newImage;
+
+          image.alt = newTitle;
+
+          image.classList.remove("is-changing");
+        }, 250);
+      };
+
+      /* Handle Missing Image */
+
+      nextImage.onerror = function () {
+        if (currentRequest !== requestId) {
+          return;
+        }
+
+        image.classList.remove("is-changing");
+
+        image.style.visibility = "hidden";
+
+        console.warn("Service image not found:", newImage);
+      };
+
+      nextImage.addEventListener("load", function () {
+        if (currentRequest === requestId) {
+          image.style.visibility = "visible";
+        }
+      });
+
+      nextImage.src = newImage;
+    }
+
+    /* =====================================
+       SERVICE CLICK EVENTS
+    ====================================== */
+
+    items.forEach(function (item, index) {
+      item.addEventListener("click", function () {
+        updateService(index);
+      });
+    });
+  });
 });
 
 //  ================= COUNTER ANIMATION =================
